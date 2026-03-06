@@ -5,23 +5,36 @@ from selenium.webdriver.support import expected_conditions as EC
 class CalculatorPage:
     def __init__(self, driver):
         self.driver = driver
-        self.wait = WebDriverWait(driver, 45)
+        self.delay_input = (By.ID, "delay")
+        self.button_7 = (By.XPATH, "//span[text()='7']")
+        self.button_8 = (By.XPATH, "//span[text()='8']")
+        self.button_plus = (By.XPATH, "//span[text()='+']")
+        self.button_equals = (By.XPATH, "//span[text()=\"=\"]")
+        self.result_field = (By.CSS_SELECTOR, ".screen")
 
-    def set_delay(self, delay_value):
-        delay_input = self.wait.until(
-            EC.presence_of_element_located((By.ID, 'delay'))
-        )
-        delay_input.clear()
-        delay_input.send_keys(str(delay_value))
+    def open(self):
+        self.driver.get("https://bonigarcia.dev/selenium-webdriver-java/slow-calculator.html")
 
-    def click_button(self, button_text):
-        button = self.driver.find_element(
-            By.XPATH, f"//span[text()='{button_text}']"
-        )
-        button.click()
+    def set_delay(self, delay):
+        delay_element = self.driver.find_element(*self.delay_input)
+        delay_element.clear()
+        delay_element.send_keys(delay)
 
-    def get_result(self):
-        result_field = self.wait.until(
-            EC.visibility_of_element_located((By.CSS_SELECTOR, '.screen'))
+    def click_seven(self):
+        self.driver.find_element(*self.button_7).click()
+
+    def click_eight(self):
+        self.driver.find_element(*self.button_8).click()
+
+    def click_plus(self):
+        self.driver.find_element(*self.button_plus).click()
+
+    def click_equals(self):
+        self.driver.find_element(*self.button_equals).click()
+
+    def get_result(self, timeout):
+        wait = WebDriverWait(self.driver, timeout + 5)
+        result_element = wait.until(
+            EC.text_to_be_present_in_element(self.result_field, "")
         )
-        return result_field.text
+        return self.driver.find_element(*self.result_field).text

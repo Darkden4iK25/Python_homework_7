@@ -1,5 +1,5 @@
 # Настройки калькулятора
-CALCULATOR_URL = 'https://bonigarcia.dev/selenium-webdriver-java/slow-calculator.html'
+# CALCULATOR_URL = 'https://bonigarcia.dev/selenium-webdriver-java/slow-calculator.html'
 DEFAULT_DELAY = 45
 EXPECTED_RESULT = '15'
 

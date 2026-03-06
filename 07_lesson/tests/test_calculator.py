@@ -1,22 +1,20 @@
-import unittest
-from config.test_config import CALCULATOR_URL, DEFAULT_DELAY, EXPECTED_RESULT
-from pages.calculator_page import CalculatorPage
-from utils.driver_factory import DriverFactory
+import pytest
+from selenium import webdriver
+from calculator_page import CalculatorPage
 
-class TestCalculator(unittest.TestCase):
-    def setUp(self):
-        self.driver = DriverFactory.get_driver('chrome')
-        self.driver.get(CALCULATOR_URL)
-        self.page = CalculatorPage(self.driver)
+@pytest.fixture
+def driver():
+    driver = webdriver.Chrome()
+    yield driver
+    driver.quit()
 
-    def test_calculator_addition(self):
-        self.page.set_delay(DEFAULT_DELAY)
-        self.page.click_button('7')
-        self.page.click_button('+')
-        self.page.click_button('8')
-        self.page.click_button('=')
-        result = self.page.get_result()
-        self.assertEqual(result, EXPECTED_RESULT)
-
-    def tearDown(self):
-        self.driver.quit()
+def test_calculator(driver):
+    calculator_page = CalculatorPage(driver)
+    calculator_page.open()
+    calculator_page.set_delay("45")
+    calculator_page.click_seven()
+    calculator_page.click_plus()
+    calculator_page.click_eight()
+    calculator_page.click_equals()
+    result = calculator_page.get_result(45)
+    assert result == "15"
